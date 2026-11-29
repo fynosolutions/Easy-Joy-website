@@ -86,6 +86,7 @@ for(const marker of homeSections){const next=homeHTML.indexOf(marker);assert.ok(
 assert.equal((homeHTML.match(/class="signature-slide[ "]/g)||[]).length,10);
 assert.ok(!homeHTML.includes('class="closing"')&&!homeHTML.includes('class="category-grid"'));
 assert.ok(homeHTML.includes('$28, 12 PM–5 PM.')&&homeHTML.includes('/faq/#ayce-price'),'Home states AYCE prices and links to the details');
+assert.ok(homeHTML.includes('$43 all day.')&&!/\$43 after|\$43[^.]{0,30}after 5/i.test(homeHTML+(await fs.readFile(path.join(dist,'llms.txt'),'utf8'))),'$43 is offered all day, never "after 5 PM" (Mao 2026-11-29: $43 also before 5, $28 can upgrade any time)');
 const reviews=JSON.parse(await fs.readFile(path.join(root,'content/reviews.json'),'utf8'));
 const approvedReviews=reviews.items.filter(review=>review.publicationStatus==='approved');
 assert.equal((homeHTML.match(/class="review-card"/g)||[]).length,approvedReviews.length);
