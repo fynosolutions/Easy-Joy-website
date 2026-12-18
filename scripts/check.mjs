@@ -85,6 +85,7 @@ let lastSection=-1;
 for(const marker of homeSections){const next=homeHTML.indexOf(marker);assert.ok(next>lastSection,`Home section missing or out of order: ${marker}`);lastSection=next;}
 assert.equal((homeHTML.match(/class="signature-slide[ "]/g)||[]).length,10);
 assert.ok(!homeHTML.includes('class="closing"')&&!homeHTML.includes('class="category-grid"'));
+{const menuHTML=await fs.readFile(path.join(dist,'menu/index.html'),'utf8');for(const n of ['ayce-28-classic-1020','ayce-28-classic-2040','ayce-28-classic-items','ayce-43-premium-items']){assert.ok(menuHTML.includes(`/assets/menus/${n}.webp`),'menu page shows AYCE menu '+n);await fs.access(path.join(dist,'assets/menus',n+'.webp'));}}
 assert.ok(/no sliced meat/.test(homeHTML)&&/no sliced meat/.test(await fs.readFile(path.join(dist,'llms.txt'),'utf8')),'$28 proteins are seafood and meatballs only, no sliced meat (Mao 2026-12-17)');
 assert.ok(homeHTML.includes('$28 Classic, Mon–Fri 12–5 PM.')&&homeHTML.includes('/faq/#ayce-price'),'Home states AYCE prices and links to the details');
 assert.ok(!/\$28[^.]{0,60}(every day,|Monday to Sunday|daily before)/i.test(homeHTML+(await fs.readFile(path.join(dist,'llms.txt'),'utf8'))),'$28 is Mon–Fri only (Mao 2026-11-29), never every day');

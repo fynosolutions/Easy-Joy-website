@@ -502,3 +502,6 @@ button,summary{cursor:pointer}
 @media(max-width:900px){.veg-more-broths{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.veg-more-broths{grid-template-columns:1fr 1fr;gap:10px}.veg-more-broths li{padding:12px 14px}.veg-more-name{font-size:16px}}
 @media(max-width:600px){.g-chapters .g-video-toggle{order:-1;margin-left:0}}
+
+/* $28 Classic vs $43 Premium printed menus on /menu/ (2026-12-17) */
+.ayce-menu{border-top:0;padding-block:24px 56px}.ayce-artwork{max-width:1020px;margin-bottom:36px}
