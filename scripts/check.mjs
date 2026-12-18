@@ -147,7 +147,7 @@ console.log(`PASS: source menu order and available official photos (${categories
 {
  const restData=JSON.parse(await fs.readFile(path.join(root,'content/restaurant.json'),'utf8'));
  const llms=await fs.readFile(path.join(dist,'llms.txt'),'utf8');
- assert.ok(homeHTML.includes(escape(restData.ayceNote)),'Home states that dim sum and BBQ are a la carte');
+ assert.ok(homeHTML.includes('class="ayce-compare"')&&/Two different menus, not a lunch discount/.test(homeHTML)&&/Other dim sum and BBQ skewers are à la carte/.test(homeHTML),'Home compares $28 Classic vs $43 Premium and states dim sum and BBQ are a la carte');
  assert.ok(/hot pot only/.test(llms)&&/BBQ skewers are ordered à la carte/.test(llms),'llms.txt states AYCE covers hot pot only');
  for(const route of ['/','/menu/','/about/','/facility/','/location/','/contact/','/faq/','/gallery/']){
   const html=await fs.readFile(path.join(dist,route,'index.html'),'utf8');

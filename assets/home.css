@@ -479,3 +479,5 @@ html:has(.lunch-poster[open]) { overflow: hidden; }
 }
 
 .promo-copy .nowrap{display:inline!important;transform:none!important}
+
+.ayce-compare{list-style:none;padding:0;margin:0 0 18px;display:grid;gap:14px}.ayce-compare li{border-left:3px solid #e8c98f;padding-left:14px;line-height:1.5}.ayce-compare strong{font-size:1.15em}
