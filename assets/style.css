@@ -504,4 +504,5 @@ button,summary{cursor:pointer}
 @media(max-width:600px){.g-chapters .g-video-toggle{order:-1;margin-left:0}}
 
 /* $28 Classic vs $43 Premium printed menus on /menu/ (2026-12-17) */
-.ayce-menu{border-top:0;padding-block:24px 56px}.ayce-artwork{max-width:1020px;margin-bottom:36px}
+.ayce-menu{border-top:0;padding-block:24px 56px}.dinein-sub{max-width:980px;margin:40px auto 16px}.dinein-part{max-width:980px;margin:0 auto 28px}.dinein-part>a{display:block;cursor:zoom-in}.dinein-part img{display:block;width:100%;height:auto;border-radius:8px}.dinein-part figcaption{font-size:14px;color:var(--muted);margin-top:10px}
+@media(min-width:1010px){.dinein-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;max-width:980px;margin:0 auto}.dinein-grid .dinein-part{margin-inline:0}}
