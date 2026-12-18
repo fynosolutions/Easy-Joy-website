@@ -86,9 +86,9 @@ for(const marker of homeSections){const next=homeHTML.indexOf(marker);assert.ok(
 assert.equal((homeHTML.match(/class="signature-slide[ "]/g)||[]).length,10);
 assert.ok(!homeHTML.includes('class="closing"')&&!homeHTML.includes('class="category-grid"'));
 assert.ok(/no sliced meat/.test(homeHTML)&&/no sliced meat/.test(await fs.readFile(path.join(dist,'llms.txt'),'utf8')),'$28 proteins are seafood and meatballs only, no sliced meat (Mao 2026-12-17)');
-assert.ok(homeHTML.includes('$28, Mon–Fri 12–5 PM.')&&homeHTML.includes('/faq/#ayce-price'),'Home states AYCE prices and links to the details');
+assert.ok(homeHTML.includes('$28 Classic, Mon–Fri 12–5 PM.')&&homeHTML.includes('/faq/#ayce-price'),'Home states AYCE prices and links to the details');
 assert.ok(!/\$28[^.]{0,60}(every day,|Monday to Sunday|daily before)/i.test(homeHTML+(await fs.readFile(path.join(dist,'llms.txt'),'utf8'))),'$28 is Mon–Fri only (Mao 2026-11-29), never every day');
-assert.ok(homeHTML.includes('$43 all day.')&&!/\$43 after|\$43[^.]{0,30}after 5/i.test(homeHTML+(await fs.readFile(path.join(dist,'llms.txt'),'utf8'))),'$43 is offered all day, never "after 5 PM" (Mao 2026-11-29: $43 also before 5, $28 can upgrade any time)');
+assert.ok(homeHTML.includes('$43 Premium, all day.')&&!/\$43 after|\$43[^.]{0,30}after 5/i.test(homeHTML+(await fs.readFile(path.join(dist,'llms.txt'),'utf8'))),'$43 is offered all day, never "after 5 PM" (Mao 2026-11-29: $43 also before 5, $28 can upgrade any time)');
 const reviews=JSON.parse(await fs.readFile(path.join(root,'content/reviews.json'),'utf8'));
 const approvedReviews=reviews.items.filter(review=>review.publicationStatus==='approved');
 assert.equal((homeHTML.match(/class="review-card"/g)||[]).length,approvedReviews.length);
@@ -126,7 +126,7 @@ console.log(`PASS: source menu order and available official photos (${categories
 // 2026-11-04 design pass: AI search readiness, platform row, iPhone-safe glyphs.
 {
  const llms=await fs.readFile(path.join(dist,'llms.txt'),'utf8');
- assert.ok(llms.includes('$28 per person Monday to Friday from 12 PM to 5 PM (not on weekends or holidays)')&&llms.includes('Reservations:'),'llms.txt carries prices and booking link');
+ assert.ok(llms.includes('$28 Classic (Monday to Friday, 12 PM to 5 PM)')&&/not a lunch discount/.test(llms)&&llms.includes('Reservations:'),'llms.txt carries prices and booking link');
  const faqHTML=await fs.readFile(path.join(dist,'faq','index.html'),'utf8');
  assert.ok(faqHTML.includes('"@type":"FAQPage"'),'FAQPage schema on /faq/');
  const homeLd=JSON.parse(homeHTML.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
