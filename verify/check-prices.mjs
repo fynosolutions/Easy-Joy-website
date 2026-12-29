@@ -38,7 +38,7 @@ for (const x of dishes) { const s = src.get(x.id), i = s && byId.get(s.sourceIte
   if (!i || i.off) { fail.push(`价格 | ${at} 收银线上菜单里已经没有这道(菜号 ${s.sourceItemId})`); continue; }
   compared++; const ps = i.sizes.map(z=>z[1]), lo = Math.min(...ps), hi = Math.max(...ps); if (i.soldOut && !/sold out/i.test(x.all)) sold.add(x.name);
   if (!same(price,lo)) fail.push(`价格 | ${at} | 官网 ${usd(price)} | 收银 ${usd(lo)}(${i.name})`);
-  else if (!same(lo,hi) && !x.all.includes(String(hi))) fail.push(`价格 | ${at} | 官网只写 ${usd(price)} | 收银里 ${i.sizes.filter(z=>!same(z[1],lo)).map(z=>z[0]+' '+usd(z[1])).join('、')}`);
+  else if (!same(lo,hi) && !x.all.includes(usd(hi))) fail.push(`价格 | ${at} | 官网只写 ${usd(price)} | 收银里 ${i.sizes.filter(z=>!same(z[1],lo)).map(z=>z[0]+' '+usd(z[1])).join('、')}`);
   if (!same(x.ld??-1,price)) fail.push(`价格 | ${at} 给搜索引擎看的价 ${usd(x.ld)} 和页面上 ${usd(price)} 不一样`);
   if (pc(x.portion) && pc(i.name) && pc(x.portion)!==pc(i.name)) fail.push(`件数 | ${at} | 官网 ${x.portion} | 收银 ${i.name}`);
   const w = n => MEAT.filter(m=>n.toLowerCase().includes(m)), a = w(x.name), z = w(i.name); if (a.some(m=>!z.includes(m)) && z.some(m=>!a.includes(m))) fail.push(`菜名 | ${at} | 收银写的是 ${i.name}`); }

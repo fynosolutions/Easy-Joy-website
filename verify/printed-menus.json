@@ -37,7 +37,7 @@
   {
    "title": "午市海报",
    "files": {
-    "assets/images/lunch-special-poster.webp": "57f4839acace431d"
+    "assets/images/lunch-special-poster.webp": "4ddff77e9289d113"
    },
    "items": [
     { "name": "Lunch Special", "price": 19.95, "dine": "hotpot lunch" }
@@ -143,8 +143,8 @@
   {
    "title": "酒水(店内菜单里)",
    "files": {
-    "assets/menus/dinein-drinks.webp": "f72792d74b3701af",
-    "assets/menus/dinein-drinks-2x.webp": "02f1d3710ec17612"
+    "assets/menus/dinein-drinks.webp": "ae8e5bc60c9a7831",
+    "assets/menus/dinein-drinks-2x.webp": "c9e2836044438434"
    },
    "items": [
     { "name": "Budweiser", "price": 8, "dine": "Budweiser" },
@@ -169,7 +169,7 @@
     { "name": "Pineapple Soju", "price": 12, "dine": "Pineapple Soju" },
     { "name": "Lychee Seltzer Soju", "price": 12, "dine": "Lychee Seltzer Soju" },
     { "name": "Choya Plum", "price": 25, "dine": "Plum Choya" },
-    { "name": "Choya Yuzu", "price": 25, "dine": "Yuzu Choya" },
+    { "name": "Choya Yuzu", "price": 35, "dine": "Yuzu Choya" },
     { "name": "Kubota", "price": 50, "dine": "Kubota" },
     { "name": "Dassai", "price": 58, "dine": "Dassai" },
     { "name": "Choya Sake", "price": 45, "dine": "Choya Sake" },
@@ -249,7 +249,7 @@
     "assets/menus/dinein-rules-2x.webp": "076e4d455b9a3b9e",
     "assets/menus/dinein-broths.webp": "fe3308a46a9c00e9",
     "assets/menus/dinein-broths-2x.webp": "11c48933ea234632",
-    "assets/menus/easy-joy-dine-in-menu.pdf": "9a78ab971063ac18"
+    "assets/menus/easy-joy-dine-in-menu.pdf": "952e322cf5e363bb"
    },
    "items": []
   }
