@@ -1,0 +1,257 @@
+{
+ "说明": "图片里的价格机器读不到,2026-12-29 逐张看图抄下来的。sha 是图片指纹:图一换就对不上,检查会红,要重新看图抄价再改这里。id=线上点单菜号;dine=堂食收银里的菜名;pc=图上写的件数。",
+ "images": [
+  {
+   "title": "28 自助",
+   "files": {
+    "assets/menus/dinein-classic28.webp": "c1aeb4a60f1e8578",
+    "assets/menus/dinein-classic28-2x.webp": "52a17dc7c7b5b996"
+   },
+   "items": [
+    { "name": "Classic AYCE", "price": 28, "dine": "AYCE $28" }
+   ]
+  },
+  {
+   "title": "43 自助",
+   "files": {
+    "assets/menus/dinein-premium43.webp": "08fb7c52f052046f",
+    "assets/menus/dinein-premium43-2x.webp": "b47ee0246a28e5b2"
+   },
+   "items": [
+    { "name": "Premium AYCE", "price": 43, "dine": "AYCE $43" },
+    { "name": "Wagyu Beef", "price": 6.99, "dine": "Wagyu Beef" },
+    { "name": "Snowflake Beef", "price": 6.99, "dine": "Snowflake Beef" }
+   ]
+  },
+  {
+   "title": "双人四人套餐",
+   "files": {
+    "assets/menus/dinein-sets.webp": "89a3966ab36d9733",
+    "assets/menus/dinein-sets-2x.webp": "af26ebbbd5f0abd8"
+   },
+   "items": [
+    { "name": "2-Person Set", "price": 95.99, "dine": "Two-Person Set" },
+    { "name": "4-Person Set", "price": 199.99, "dine": "Four-Person Set" }
+   ]
+  },
+  {
+   "title": "午市海报",
+   "files": {
+    "assets/images/lunch-special-poster.webp": "57f4839acace431d"
+   },
+   "items": [
+    { "name": "Lunch Special", "price": 19.95, "dine": "hotpot lunch" }
+   ]
+  },
+  {
+   "title": "点心",
+   "files": {
+    "assets/menus/dinein-dimsum.webp": "a073af278c6c7501",
+    "assets/menus/dinein-dimsum-2x.webp": "76937c52227639ab"
+   },
+   "items": [
+    { "name": "Soup Dumplings Shanghai Pork", "price": 12, "id": 3073, "pc": 6, "size": "Shanghai" },
+    { "name": "Soup Dumplings Chicken", "price": 12, "id": 3073, "pc": 6, "size": "Chicken" },
+    { "name": "Soup Dumplings Crab Meat", "price": 15, "id": 3073, "pc": 6, "size": "Crabmeat" },
+    { "name": "Soup Dumplings Mushroom", "price": 12, "id": 3073, "pc": 6, "size": "Mushroom" },
+    { "name": "Napa Cabbage & Pork", "price": 9.95, "id": 3324, "pc": 8 },
+    { "name": "Mushroom & Chicken", "price": 9.95, "id": 3325, "pc": 8 },
+    { "name": "Seaweed & Pork", "price": 9.95, "id": 3323, "pc": 8 },
+    { "name": "Chive & Pork", "price": 9.95, "id": 3322, "pc": 8 },
+    { "name": "Corn & Pork", "price": 9.95, "id": 3321, "pc": 8 },
+    { "name": "Sweet & Sour Chicken", "price": 15.99, "id": 7375 },
+    { "name": "General Tso's Chicken", "price": 15.99, "id": 7376 },
+    { "name": "Chicken Wonton Noodle Soup", "price": 5.75, "id": 7377 },
+    { "name": "Chicken Wonton Rice Soup", "price": 5.75, "id": 7378 },
+    { "name": "Crab & Cheese Fried Wontons", "price": 12.99, "id": 7366 },
+    { "name": "Pie Scallion Pork", "price": 7, "id": 3045, "pc": 2 },
+    { "name": "Pie Chicken", "price": 7, "id": 3047, "pc": 2 },
+    { "name": "Pie Black Pepper Beef", "price": 7, "id": 3046, "pc": 2 },
+    { "name": "Pie Sweet Potato", "price": 7, "id": 3048, "pc": 2 },
+    { "name": "Sticky Rice with Chicken", "price": 6.99, "id": 3336, "pc": 2 },
+    { "name": "Beancurd Skin Rolls", "price": 6.99, "id": 3337, "pc": 3 },
+    { "name": "Fried Vegetable Spring Rolls", "price": 8.99, "id": 3331, "pc": 3 },
+    { "name": "Brown Sugar Rice Cake", "price": 5.99, "id": 3326, "pc": 4 },
+    { "name": "Fried Squid Tentacles", "price": 12.99, "id": 3329 },
+    { "name": "Choy Sum", "price": 8.99, "id": 4033 },
+    { "name": "Steamed Chicken Feet", "price": 6.25, "id": 3334 },
+    { "name": "Steamed Spare Ribs", "price": 6.25, "id": 3335 },
+    { "name": "Fried Milk Custard", "price": 3.99, "id": 3328, "pc": 4 },
+    { "name": "Fried Mini Buns", "price": 3.99, "id": 3327, "pc": 4 },
+    { "name": "BBQ Pork Buns", "price": 6.25, "id": 3069, "pc": 3 },
+    { "name": "Mini Pan-Fried Beef Buns", "price": 6.99, "id": 3072 },
+    { "name": "Salted Egg Yolk Chicken Wings", "price": 12.99, "id": 3330, "pc": 8 },
+    { "name": "Shrimp Dumplings", "price": 6.25, "id": 3332, "pc": 4 },
+    { "name": "Pork & Shrimp Siu Mai", "price": 6.25, "id": 3333, "pc": 3 },
+    { "name": "Egg Tarts", "price": 5.99, "id": 3338, "pc": 2 },
+    { "name": "Salted Egg Custard Buns", "price": 6.99, "id": 3070, "pc": 3 },
+    { "name": "Scallion Pancake", "price": 8.99, "id": 3044 },
+    { "name": "Vegetarian Buns", "price": 6.99, "id": 3071, "pc": 3 },
+    { "name": "Rice Roll Shrimp", "price": 6.99, "id": 3065 },
+    { "name": "Rice Roll Beef", "price": 6.99, "id": 3066 },
+    { "name": "Rice Roll Cilantro", "price": 5.99, "id": 3067 },
+    { "name": "Rice Roll Egg", "price": 5.99, "id": 8527 },
+    { "name": "Rice Roll Mixed Vegetable", "price": 7.99, "id": 3068 }
+   ]
+  },
+  {
+   "title": "烧烤",
+   "files": {
+    "assets/menus/dinein-bbq.webp": "006e23243b69ca5f",
+    "assets/menus/dinein-bbq-2x.webp": "51ca6ea5099f588f"
+   },
+   "items": [
+    { "name": "Chicken", "price": 10, "id": 3085, "pc": 6 },
+    { "name": "Lamb", "price": 10, "id": 3084, "pc": 5 },
+    { "name": "Beef with Pineapple", "price": 10, "id": 4757, "pc": 3 },
+    { "name": "Chinese Chives", "price": 8, "id": 3087, "pc": 2 },
+    { "name": "Shell-On Shrimp", "price": 10, "id": 3090, "pc": 6 },
+    { "name": "Beef", "price": 10, "id": 3083, "pc": 5 },
+    { "name": "Pork Belly", "price": 10, "id": 4758, "pc": 5 },
+    { "name": "Gizzards", "price": 10, "id": 4760, "pc": 5 },
+    { "name": "Peeled Shrimp", "price": 15.99, "id": 7336 },
+    { "name": "Pork Neck Meat", "price": 10, "id": 4778, "pc": 3 },
+    { "name": "Mid-Joint Chicken Wings", "price": 10, "id": 4777, "pc": 2 },
+    { "name": "Chicken Hearts", "price": 10, "id": 4759, "pc": 5 },
+    { "name": "Squid", "price": 10, "id": 4034, "pc": 3 },
+    { "name": "Garlic Eggplant", "price": 6, "id": 4747, "pc": 1 },
+    { "name": "Enoki Mushrooms", "price": 10, "id": 4761, "pc": 3 },
+    { "name": "King Oyster Mushroom", "price": 5, "id": 8419, "pc": 2 },
+    { "name": "King of Kings Sausage", "price": 5, "id": 8420, "pc": 2 }
+   ]
+  },
+  {
+   "title": "主食",
+   "files": {
+    "assets/menus/dinein-mains.webp": "4e253e7c299a913b",
+    "assets/menus/dinein-mains-2x.webp": "d7c4c77cb8c0022a"
+   },
+   "items": [
+    { "name": "Noodle Chicken", "price": 17.99, "id": 3061 },
+    { "name": "Noodle Beef", "price": 17.99, "id": 3062 },
+    { "name": "Noodle Pork", "price": 17.99, "id": 3064 },
+    { "name": "Noodle Shrimp", "price": 17.99, "id": 3063 },
+    { "name": "Noodle Vegetable", "price": 14.99, "id": 3060 },
+    { "name": "Rice Beef", "price": 17.99, "id": 3057 },
+    { "name": "Rice Egg", "price": 15.99, "id": 3054 },
+    { "name": "Rice Chicken", "price": 17.99, "id": 3056 },
+    { "name": "Rice Ham & Egg", "price": 17.99, "id": 3055 },
+    { "name": "Rice Shrimp", "price": 17.99, "id": 3058 },
+    { "name": "Rice Vegetable", "price": 14.99, "id": 3053 }
+   ]
+  },
+  {
+   "title": "酒水(店内菜单里)",
+   "files": {
+    "assets/menus/dinein-drinks.webp": "f72792d74b3701af",
+    "assets/menus/dinein-drinks-2x.webp": "02f1d3710ec17612"
+   },
+   "items": [
+    { "name": "Budweiser", "price": 8, "dine": "Budweiser" },
+    { "name": "Corona", "price": 8, "dine": "Corona" },
+    { "name": "Heineken", "price": 8, "dine": "Heineken" },
+    { "name": "Coors Light", "price": 8, "dine": "Coors Light" },
+    { "name": "Bud Light", "price": 8, "dine": "BudLight" },
+    { "name": "Tsingtao", "price": 8, "dine": "Tsingtao" },
+    { "name": "Zhujiang", "price": 8, "dine": "zhujiang" },
+    { "name": "Asahi", "price": 8, "dine": "Asahi" },
+    { "name": "Sapporo", "price": 8, "dine": "Sapporo" },
+    { "name": "Blue Moon", "price": 8, "dine": "Blue Moon" },
+    { "name": "Yogurt Soju", "price": 12, "dine": "Yogurt Soju" },
+    { "name": "Original Soju", "price": 12, "dine": "Original Soju" },
+    { "name": "Peach Soju", "price": 12, "dine": "Peach Soju" },
+    { "name": "Lychee Soju", "price": 12, "dine": "Lychee Soju" },
+    { "name": "Plum Soju", "price": 12, "dine": "Plum Soju" },
+    { "name": "Green Apple Soju", "price": 12, "dine": "Green Apple Soju" },
+    { "name": "Green Grape Soju", "price": 12, "dine": "Green Grape Soju" },
+    { "name": "Pomegranate Soju", "price": 12, "dine": "Pomegranate Soju" },
+    { "name": "Mango Soju", "price": 12, "dine": "Mango Soju" },
+    { "name": "Pineapple Soju", "price": 12, "dine": "Pineapple Soju" },
+    { "name": "Lychee Seltzer Soju", "price": 12, "dine": "Lychee Seltzer Soju" },
+    { "name": "Choya Plum", "price": 25, "dine": "Plum Choya" },
+    { "name": "Choya Yuzu", "price": 25, "dine": "Yuzu Choya" },
+    { "name": "Kubota", "price": 50, "dine": "Kubota" },
+    { "name": "Dassai", "price": 58, "dine": "Dassai" },
+    { "name": "Choya Sake", "price": 45, "dine": "Choya Sake" },
+    { "name": "Kyohime", "price": 58, "dine": "Kyohime Shuzo Junmai Daiginjo" },
+    { "name": "Jung-In", "price": 21, "dine": "Jung-In Korean Sake" },
+    { "name": "Horai 300ml", "price": 30, "dine": "Horai", "size": "300ml" },
+    { "name": "Horai 720ml", "price": 55, "dine": "Horai", "size": "720ml" },
+    { "name": "Horai Junmai 300ml", "price": 40, "dine": "Horai Junmai", "size": "300ml" },
+    { "name": "Horai Junmai 720ml", "price": 75, "dine": "Horai Junmai", "size": "720ml" },
+    { "name": "Baron de Rothberg 杯", "price": 12, "dine": "Baron de Rothberg", "size": "Glass" },
+    { "name": "Baron de Rothberg 瓶", "price": 42, "dine": "Baron de Rothberg", "size": "Bottle" },
+    { "name": "La P'tite Pierre 杯", "price": 12, "dine": "La Ptite Pierre", "size": "Glass" },
+    { "name": "La P'tite Pierre 瓶", "price": 42, "dine": "La Ptite Pierre", "size": "Bottle" },
+    { "name": "Hans Greyl 杯", "price": 12, "dine": "Hans Greyl", "size": "Glass" },
+    { "name": "Hans Greyl 瓶", "price": 42, "dine": "Hans Greyl", "size": "Bottle" },
+    { "name": "La Brune 杯", "price": 12, "dine": "La Brune", "size": "Glass" },
+    { "name": "La Brune 瓶", "price": 42, "dine": "La Brune", "size": "Bottle" },
+    { "name": "Le Jardin 杯", "price": 12, "dine": "Le Jardin", "size": "Glass" },
+    { "name": "Le Jardin 瓶", "price": 42, "dine": "Le Jardin", "size": "Bottle" },
+    { "name": "Bread & Butter Chardonnay", "price": 28, "dine": "Bread & Butter Chardonnay" },
+    { "name": "Cloudy Bay", "price": 60, "dine": "Cloudy Bay" },
+    { "name": "Decoy Cabernet Sauvignon", "price": 35, "dine": "Decoy Cabemet Sauvignon" },
+    { "name": "Chateau Buena Vista", "price": 60, "dine": "Chateau Buena Vista" }
+   ]
+  },
+  {
+   "title": "酒水单(单独那张)",
+   "files": {
+    "assets/menus/drinks-menu-945.webp": "4f98a38163669f73",
+    "assets/menus/drinks-menu-1890.webp": "7ca3fcd5aface651",
+    "assets/menus/easy-joy-drinks-menu.pdf": "60b693626a27fc7e"
+   },
+   "items": [
+    { "name": "Budweiser", "price": 8, "dine": "Budweiser" },
+    { "name": "Corona", "price": 8, "dine": "Corona" },
+    { "name": "Heineken", "price": 8, "dine": "Heineken" },
+    { "name": "Coors Light", "price": 8, "dine": "Coors Light" },
+    { "name": "Bud Light", "price": 8, "dine": "BudLight" },
+    { "name": "Tsingtao", "price": 8, "dine": "Tsingtao" },
+    { "name": "Zhujiang", "price": 8, "dine": "zhujiang" },
+    { "name": "Asahi", "price": 8, "dine": "Asahi" },
+    { "name": "Sapporo", "price": 8, "dine": "Sapporo" },
+    { "name": "Blue Moon", "price": 8, "dine": "Blue Moon" },
+    { "name": "Grapefruit Soju", "price": 12, "dine": "Grapecruit" },
+    { "name": "Strawberry Soju", "price": 12, "dine": "Strawberry" },
+    { "name": "Lychee Soju", "price": 12, "dine": "Lychee Soju" },
+    { "name": "Pineapple Soju", "price": 12, "dine": "Pineapple Soju" },
+    { "name": "Green Apple Soju", "price": 12, "dine": "Green Apple Soju" },
+    { "name": "Yogurt Soju", "price": 12, "dine": "Yogurt Soju" },
+    { "name": "Peach Soju", "price": 12, "dine": "Peach Soju" },
+    { "name": "Original Soju", "price": 12, "dine": "Original Soju" },
+    { "name": "Plum Soju", "price": 12, "dine": "Plum Soju" },
+    { "name": "Kubota", "price": 50, "dine": "Kubota" },
+    { "name": "Dassai", "price": 58, "dine": "Dassai" },
+    { "name": "Choya Plum", "price": 25, "dine": "Plum Choya" },
+    { "name": "Choya Yuzu", "price": 35, "dine": "Yuzu Choya" },
+    { "name": "Baron de Rothberg 杯", "price": 12, "dine": "Baron de Rothberg", "size": "Glass" },
+    { "name": "Baron de Rothberg 瓶", "price": 42, "dine": "Baron de Rothberg", "size": "Bottle" },
+    { "name": "La P'tite Pierre 杯", "price": 12, "dine": "La Ptite Pierre", "size": "Glass" },
+    { "name": "La P'tite Pierre 瓶", "price": 42, "dine": "La Ptite Pierre", "size": "Bottle" },
+    { "name": "Hans Greyl 杯", "price": 12, "dine": "Hans Greyl", "size": "Glass" },
+    { "name": "Hans Greyl 瓶", "price": 42, "dine": "Hans Greyl", "size": "Bottle" },
+    { "name": "La Brune 杯", "price": 12, "dine": "La Brune", "size": "Glass" },
+    { "name": "La Brune 瓶", "price": 42, "dine": "La Brune", "size": "Bottle" },
+    { "name": "Le Jardin 杯", "price": 12, "dine": "Le Jardin", "size": "Glass" },
+    { "name": "Le Jardin 瓶", "price": 42, "dine": "Le Jardin", "size": "Bottle" },
+    { "name": "Bread & Butter Chardonnay", "price": 28, "dine": "Bread & Butter Chardonnay" },
+    { "name": "Cloudy Bay", "price": 60, "dine": "Cloudy Bay" },
+    { "name": "Decoy Cabernet Sauvignon", "price": 35, "dine": "Decoy Cabemet Sauvignon" },
+    { "name": "Chateau Buena Vista", "price": 60, "dine": "Chateau Buena Vista" }
+   ]
+  },
+  {
+   "title": "须知、汤底、整本 PDF",
+   "files": {
+    "assets/menus/dinein-rules.webp": "15464f93dc184c3b",
+    "assets/menus/dinein-rules-2x.webp": "076e4d455b9a3b9e",
+    "assets/menus/dinein-broths.webp": "fe3308a46a9c00e9",
+    "assets/menus/dinein-broths-2x.webp": "11c48933ea234632",
+    "assets/menus/easy-joy-dine-in-menu.pdf": "9a78ab971063ac18"
+   },
+   "items": []
+  }
+ ]
+}

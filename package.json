@@ -8,9 +8,13 @@
     "build:preview": "node scripts/build.mjs --preview",
     "check": "node scripts/check.mjs",
     "preview": "node scripts/serve.mjs",
+    "verify": "node verify/verify.mjs",
     "build:vercel": "node scripts/build.mjs --vercel"
   },
   "engines": {
     "node": ">=20"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0"
   }
 }
