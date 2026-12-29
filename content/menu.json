@@ -55,7 +55,7 @@
         {
           "name": "Grilled Chicken Skewers",
           "variant": "5 pc",
-          "price": 5.0,
+          "price": 10.00,
           "popular": true,
           "canonicalCategory": "BBQ",
           "image": "/assets/images/ordering/menu-3085-960.webp",
@@ -570,10 +570,10 @@
           "imageSmallWidth": 480
         },
         {
-          "name": "Sticky Rice with Pork in Lotus Leaf",
+          "name": "Sticky Rice with Chicken in Lotus Leaf",
           "variant": "2 pc",
           "price": 6.99,
-          "alt": "Sticky Rice with Pork in Lotus Leaf",
+          "alt": "Sticky Rice with Chicken in Lotus Leaf",
           "imageSourceUrl": "https://pixel.menusifu.com/35554f7339436751782f466c5152626a423569654a773d3d/20260628231422994skaV.jpg",
           "imageSourceItemId": 3336,
           "imageVerifiedAt": "2026-10-28",
@@ -737,7 +737,7 @@
         {
           "name": "Grilled Chicken Skewers",
           "variant": "5 pc",
-          "price": 5.0,
+          "price": 10.00,
           "popular": true,
           "alt": "Grilled Chicken Skewers",
           "imageSourceUrl": "https://pixel.menusifu.com/35554f7339436751782f466c5152626a423569654a773d3d/20260714003909735j3st.jpg",
@@ -910,7 +910,7 @@
         },
         {
           "name": "Grilled Peeled Shrimp/Order",
-          "price": 10.0,
+          "price": 15.99,
           "alt": "Grilled Peeled Shrimp/Order",
           "imageSourceUrl": "https://pixel.menusifu.com/35554f7339436751782f466c5152626a423569654a773d3d/20261015084721926nlVD.jpg",
           "imageSourceItemId": 7336,
@@ -990,6 +990,7 @@
           "variant": "6 pc",
           "alternateName": "Xiao long bao",
           "price": 12.0,
+          "description": "Shanghai pork, chicken or mushroom $12.00; crab meat $15.00",
           "image": "/assets/images/dishes/shanghai-soup-dumplings-960.webp",
           "imageSmall": "/assets/images/dishes/shanghai-soup-dumplings-480.webp",
           "width": 960,
@@ -1339,9 +1340,9 @@
           "imageSmallWidth": 480
         },
         {
-          "name": "Spicy Chicken Liver",
+          "name": "Spicy Chicken Gizzard",
           "price": 6.99,
-          "alt": "Spicy Chicken Liver",
+          "alt": "Spicy Chicken Gizzard",
           "imageSourceUrl": "https://pixel.menusifu.com/35554f7339436751782f466c5152626a423569654a773d3d/202607051327017288xue.jpg",
           "imageSourceItemId": 3251,
           "imageVerifiedAt": "2026-10-28",

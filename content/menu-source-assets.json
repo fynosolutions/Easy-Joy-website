@@ -281,11 +281,11 @@
     {
       "category": "Premium Dim Sum",
       "itemIndex": 10,
-      "name": "Sticky Rice with Pork in Lotus Leaf",
+      "name": "Sticky Rice with Chicken in Lotus Leaf",
       "sourceCategoryId": 364,
       "sourceItemId": 3336,
       "sourceOrder": 10,
-      "sourceName": "Sticky Rice with Pork in Lotus Leaf(2pc)",
+      "sourceName": "Sticky Rice with Chicken in Lotus Leaf(2pc)",
       "imageUrl": "https://pixel.menusifu.com/35554f7339436751782f466c5152626a423569654a773d3d/20260628231422994skaV.jpg",
       "alreadyHasImage": false
     },
@@ -886,11 +886,11 @@
     {
       "category": "Hot Pot Delivery",
       "itemIndex": 3,
-      "name": "Spicy Chicken Liver",
+      "name": "Spicy Chicken Gizzard",
       "sourceCategoryId": 362,
       "sourceItemId": 3251,
       "sourceOrder": 3,
-      "sourceName": "Spicy Chicken Liver",
+      "sourceName": "Spicy Chicken Gizzard",
       "imageUrl": "https://pixel.menusifu.com/35554f7339436751782f466c5152626a423569654a773d3d/202607051327017288xue.jpg",
       "alreadyHasImage": false
     },
