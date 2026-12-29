@@ -1,7 +1,7 @@
-// 像客人一样走一遍:①每页 × 4 种屏幕:破图、横向溢出、404、报错 ②每个按钮的文字和去向 ③手机和电脑各走一趟并截图录屏:首页(午市弹窗)→菜单→点单→订位→地址电话营业时间 ④外部链接真的打开
-// Yelp 只核对网址不真访问:2026-12-29 连跑两次就被拦,而这台 Mac 平时还要登 Yelp 给店里回评论、管订位
+// 像客人一样走一遍:①每页 × 4 种屏幕:破图、横向溢出、404、报错 ②每个按钮的文字和去向 ③手机和电脑各走一趟并截图录屏:首页(午市弹窗)→菜单→点单→订位→地址电话营业时间 ④外部链接真的打开 ⑤营业时间和 Google 商家页对
+// Yelp、TripAdvisor、Uber Eats 走数据接口看,不用这台 Mac 连着开:会被拦,而这台 Mac 平时还要登 Yelp 给店里回评论、管订位
 // 用法: node verify/check-walk.mjs    (VERIFY_BASE=网址 测线上;EVIDENCE=目录 存截图和录屏,不给就只查不存)
-import fs from 'node:fs'; import path from 'node:path'; import {webkit,devices} from 'playwright'; import {site,context,finish,chromium,NBSP} from './lib.mjs';
+import fs from 'node:fs'; import path from 'node:path'; import {webkit,devices} from 'playwright'; import {site,context,finish,chromium,truth,NBSP} from './lib.mjs';
 // 第二份事实:故意不从 content/restaurant.json 读,那边改错这里会红。店里真改了,两边一起改
 const FACT = {address:'145 Mulberry St, New York, NY 10013', phone:'(929) 243-6130', tel:'19292436130', hours:'Mon - Sun: 10:00 AM - 10:30 PM', opens:'10:00', closes:'22:30',
   order:'https://order.mealkeyway.com/customer/release/index?mid=35554f7339436751782f466c5152626a423569654a773d3d#/main', reserve:'https://www.yelp.com/reservations/easy-joy-dim-sum-and-ayce-hot-pot-new-york', lunch:/Mon–Fri · 11 AM–4 PM/};
@@ -56,17 +56,19 @@ const facts = async () => { const c = await context(cr,{viewport:{width:1440,hei
     const h = d.ld?.openingHoursSpecification?.[0]; ok(h?.opens===FACT.opens&&h?.closes===FACT.closes&&h.dayOfWeek.length===7,`信息 | ${u} 给搜索引擎的营业时间不对`); ok(d.ld?.address.streetAddress==='145 Mulberry St'&&digits(d.ld?.telephone||'')===FACT.tel,`信息 | ${u} 给搜索引擎的地址或电话不对`);
     for (const m of f(d.all).matchAll(/\(?\b\d{3}\)?[ -.]\d{3}-\d{4}\b/g)) ok(digits(m[0])===FACT.tel.slice(1),`信息 | ${u} 出现了别的电话 ${m[0]}`); for (const m of f(d.all).matchAll(/Open daily · ([^<¶]{5,24}?PM)/g)) ok(m[1].replace(/\s/g,'')==='10AM–10:30PM',`信息 | ${u} 营业时间写成「${m[1]}」`); } await c.close(); };
 
-// ── ④ 外部链接:真浏览器打开。401/403/429 = 对方挡机器人,记成没核实,不算过也不算坏 ──
+// ── ④ 外部链接:真浏览器打开。401/403/429 = 对方挡机器人,换 truth 再看一次,两条路都不通才记「没核实」 ──
 // 收银点单页在「走一趟」里已经点过,不重复开
-const NOVISIT = /yelp\.com|tripadvisor\.com|order\.mealkeyway\.com/; warn.push('Yelp、TripAdvisor 挡机器人,只核对了网址,没打开');
+const NOVISIT = /yelp\.com|tripadvisor\.com|ubereats\.com|order\.mealkeyway\.com/, again = [], seen = [], row = u => [new URL(u).hostname.replace('www.','')+(u===FACT.reserve?' 订位页':''),u,'easy ?joy|意中人','145 Mulberry'];
+const told = async q => { const t = await truth(q); extOk += t.ok.length; seen.push(...t.ok,...t.note); fail.push(...t.fail); warn.push(...t.unread); };
+const walled = () => { const urls = [...new Set([...links.values()].map(l=>l.href).filter(h=>/yelp\.com|tripadvisor\.com|ubereats\.com/.test(h||'')))]; ok(urls.length>=4,`外链 | Yelp、TripAdvisor、Uber Eats 的入口只找到 ${urls.length} 个(平时 4 个)`); return told({pages:urls.map(row),google:[{name:'Easy Joy',q:'Easy Joy Dim Sum & AYCE Hot Pot',ll:'40.7195,-73.9972',addr:'145 Mulberry',hours:Array(7).fill('10 AM–10:30 PM')}]}); };
 let extOk = 0; const external = async () => { const urls = [...new Set([...links.values()].map(l=>l.href).filter(h=>/^https?:/.test(h) && !NOVISIT.test(h)))], q = [...urls];
   await Promise.all(Array.from({length:6},async()=>{ const c = await context(cr,{userAgent:UA}), p = await c.newPage(); for (let u; (u=q.shift());) { const n = new URL(u).hostname.replace('www.','')+(/\/(p|video)\//.test(u)?' 帖子':'');
-    try { const r = await p.goto(u,{waitUntil:'domcontentloaded',timeout:20000}), s = r?.status()??200; if ([401,403,429,999].includes(s)) { warn.push(`${n} 挡机器人(${s})`); continue; } if (s>=400) { fail.push(`外链 | ${u.slice(0,110)} 打开是 ${s}`); continue; }
-      const own = /grubhub|ubereats|doordash|ezcater|maps\.app/.test(u); if (own && !await p.waitForFunction(()=>/easy ?joy|意中人/i.test(document.title+' '+(document.body?.innerText||'')),null,{timeout:10000}).then(()=>1,()=>0)) { warn.push(`${n} 打开了但没看到店名`); continue; } extOk++; }
+    try { const r = await p.goto(u,{waitUntil:'domcontentloaded',timeout:20000}), s = r?.status()??200; if ([401,403,429,999].includes(s)) { (/grubhub|doordash|ezcater/.test(u) ? again.push(row(u)) : warn.push(`${n} 挡机器人(${s})`)); continue; } if (s>=400) { fail.push(`外链 | ${u.slice(0,110)} 打开是 ${s}`); continue; }
+      const own = /grubhub|doordash|ezcater|maps\.app/.test(u); if (own && !await p.waitForFunction(()=>/easy ?joy|意中人/i.test(document.title+' '+(document.body?.innerText||'')),null,{timeout:10000}).then(()=>1,()=>0)) { warn.push(`${n} 打开了但没看到店名`); continue; } extOk++; }
     catch(e) { fail.push(`外链 | ${u.slice(0,110)} 打不开:${e.message.split('\n')[0]}`); } } await c.close(); })); return urls.length; };
 
-let inner = 0, ext = 0; try { await Promise.all([(async()=>{ await sweep(SCREENS[3]); [inner,ext] = await Promise.all([checkLinks(),external()]); })(),...SCREENS.slice(0,3).map(sweep),facts(),walk(['手机',wk,devices['iPhone 13']]),walk(['电脑',cr,{viewport:{width:1440,height:900},userAgent:UA}])]); }
+let inner = 0, ext = 0; try { await Promise.all([(async()=>{ await sweep(SCREENS[3]); [inner,ext] = await Promise.all([checkLinks(),external(),walled()]); if (again.length) await told({pages:again}); })(),...SCREENS.slice(0,3).map(sweep),facts(),walk(['手机',wk,devices['iPhone 13']]),walk(['电脑',cr,{viewport:{width:1440,height:900},userAgent:UA}])]); }
 catch(e) { fail.push('走查 | 脚本中断:'+e.message.split('\n')[0]); } finally { await cr.close(); await wk.close(); close(); if (EV) fs.rmSync(path.join(EV,'_v'),{recursive:true,force:true}); }
 ok(visited===PAGES.length*4,`页面 | 只看了 ${visited} 次,应该是 ${PAGES.length*4} 次`);
-console.log(`  看了 ${PAGES.length} 页 × 4 种屏幕、图 ${imgs} 张次;按钮和链接 ${links.size} 种、站内去处 ${inner} 个;外部链接 ${ext} 个,真打开 ${extOk} 个${warn.length?'\n  没核实:'+[...new Set(warn)].join(' · '):''}`);
+console.log(`  看了 ${PAGES.length} 页 × 4 种屏幕、图 ${imgs} 张次;按钮和链接 ${links.size} 种、站内去处 ${inner} 个;外部链接 ${ext} 个,真打开 ${extOk} 个${warn.length?'\n  没核实:'+[...new Set(warn)].join(' · '):''}${seen.map(x=>'\n  '+x).join('')}`);
 finish('WALK',fail);

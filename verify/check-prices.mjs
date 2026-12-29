@@ -57,14 +57,15 @@ for (const [u,t0] of copy) { const t = t0.replace(/\$[\d.]+(?= per pound for lef
 if (inCopy<60) fail.push(`价格 | 各页正文只找到 ${inCopy} 处价格(平时约 90),页面结构可能变了`);
 
 // ④ 图片菜单
-let printed = 0; const noPos = []; const bare = n => n.replace(/\(\d+\s*(?:pc)?\)/i,'').trim().toLowerCase();
+// 收银标价:名字要一样,只多出括号或葡萄品种也算(「Cloudy Bay(Sauvignon Blanc)」)
+const tag = (n,s) => pos.tags.find(x=>(!s || x.size.toLowerCase()===s.toLowerCase()) && x.name.replace(/\(.*\)$|\s+Cabernet Sauvignon$/i,'').toLowerCase()===n.replace(/\s+Cabernet Sauvignon$/i,'').toLowerCase()), tagOff = new Set(); let printed = 0, byTag = 0; const noPos = []; const bare = n => n.replace(/\(\d+\s*(?:pc)?\)/i,'').trim().toLowerCase();
 for (const g of json('verify/printed-menus.json').images) { for (const [f,sha] of Object.entries(g.files)) { const now = fs.existsSync(f) ? createHash('sha256').update(fs.readFileSync(f)).digest('hex').slice(0,16) : ''; if (now!==sha) fail.push(`图片菜单 | ${f} 换过图了:看新图把价抄进 verify/printed-menus.json,再更新 sha`); }
   for (const x of g.items) { let p, n; if (x.id) { const i = byId.get(x.id), z = i && (x.size ? i.sizes.find(y=>y[0]===x.size) : i.sizes[0]); if (!z) { fail.push(`图片菜单 | ${g.title}「${x.name}」收银里找不到(菜号 ${x.id})`); continue; } p = z[1]; n = i.name;
       const dn = pos.dinein.filter(y=>bare(y.name)===bare(n)).map(y=>pc(y.name)).filter(Boolean), cnt = dn.length ? dn : [pc(n)].filter(Boolean); if (x.pc && cnt.length && !cnt.includes(x.pc)) fail.push(`件数 | 图片菜单 ${g.title}「${x.name}」| 图上 ${x.pc} 件 | 收银 ${cnt[0]} 件(${n})`); }   // 堂食菜单对堂食的件数
-    else { const y = dine(x.dine,x.size)[0]; if (!y) { noPos.push(x.name); continue; } p = y.price; n = y.name; }
+    else { const y = dine(x.dine,x.size)[0], g = tag(x.dine,x.size); if (y && g && !same(y.price,g.price)) tagOff.add(`${x.name} 实收 ${usd(y.price)}、标价 ${usd(g.price)}`); const z = y || g; if (!z) { noPos.push(x.name); continue; } if (!y) byTag++; p = z.price; n = z.name; }   // 最近没卖出过的(多半是酒)对收银里的标价
     printed++; if (!same(x.price,p)) fail.push(`价格 | 图片菜单 ${g.title}「${x.name}」| 图上 ${usd(x.price)} | 收银 ${usd(p)}(${n})`); } }
 if (printed<100) fail.push(`图片菜单 | 只比到 ${printed} 条(平时 120 以上)`);
 const extra = pos.online.filter(i=>!i.off && !i.soldOut && !used.has(i.id)).map(i=>i.name);
-console.log(`  官网读到 ${dishes.length} 条菜 + 素食页 ${veg.length} 条,和收银比了 ${compared} 条;正文 ${inCopy} 处价格;图片菜单比了 ${printed} 条,最近没卖出、没有正本可比 ${noPos.length} 条${process.env.LIST?':'+noPos.join('、'):''}`);
-console.log(`  只提醒、不算错的正本差异:收银标了卖完但官网没标 ${sold.size} 道(${[...sold].join('、')||'无'});收银在卖、官网没列 ${extra.length} 道${process.env.LIST?':'+extra.join('、'):'(LIST=1 看名单)'}`);
+console.log(`  官网读到 ${dishes.length} 条菜 + 素食页 ${veg.length} 条,和收银比了 ${compared} 条;正文 ${inCopy} 处价格;图片菜单比了 ${printed} 条,其中 ${byTag} 条最近没卖出、对的是收银标价,两样都没有的 ${noPos.length} 条${process.env.LIST?':'+noPos.join('、'):''}`);
+console.log(`  只提醒、不算错的正本差异:收银标了卖完但官网没标 ${sold.size} 道(${[...sold].join('、')||'无'});收银在卖、官网没列 ${extra.length} 道${process.env.LIST?':'+extra.join('、'):'(LIST=1 看名单)'};收银标价和实收不一样 ${tagOff.size} 个(${[...tagOff].join('、')||'无'})`);
 finish('PRICES',fail);
